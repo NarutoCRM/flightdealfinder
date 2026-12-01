@@ -132,3 +132,371 @@
 .search-shell{border-radius:22px!important}
 .flight-form{padding:30px 36px 28px!important}
 @media(max-width:700px){.flight-form{padding:20px 14px 17px!important}}
+
+
+/* =========================================
+   FLIGHT RESULTS PAGE
+========================================= */
+
+#flight-search {
+  scroll-margin-top: 95px;
+}
+
+.results-page {
+  background: #ffffff;
+  min-height: 65vh;
+  padding: 48px 24px 75px;
+  color: #111827;
+}
+
+.results-container {
+  width: 100%;
+  max-width: 1090px;
+  margin: 0 auto;
+}
+
+.results-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.results-kicker {
+  display: block;
+  color: #009b9b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.results-title-row h1 {
+  margin: 0;
+  color: #080808;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.modify-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 0 19px;
+  border: 1px solid #d5e0eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #243b53;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s, border-color .2s;
+}
+
+.modify-search-btn:hover {
+  background: #f3f8fc;
+  border-color: #9eb8d1;
+}
+
+/* Search summary */
+
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 13px;
+  padding: 18px 17px;
+  margin-bottom: 24px;
+  border: 1px solid #dfe7ef;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px #102d480d;
+}
+
+.summary-item {
+  min-width: 0;
+  min-height: 76px;
+  padding: 0 0 15px;
+  margin-bottom: 0;
+  border-bottom: 1px solid #e7edf3;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.summary-item span {
+  color: #7790ad;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.summary-item strong {
+  color: #111111;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Results columns */
+
+.results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 274px;
+  align-items: start;
+  gap: 20px;
+}
+
+.results-main {
+  min-width: 0;
+}
+
+.flight-options-heading {
+  min-height: 48px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #dfe7ef;
+  border-radius: 8px;
+  background: #ffffff;
+  margin-bottom: 40px;
+}
+
+.flight-options-heading strong {
+  color: #111111;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.flight-options-heading span {
+  color: #7790ad;
+  font-size: 11px;
+}
+
+/* Single error card */
+
+.flight-error-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 29px;
+  border: 1px solid #ffd66c;
+  border-radius: 13px;
+  background: #fffbeb;
+}
+
+.error-icon {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0bd;
+  color: #bd6b00;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.error-content {
+  min-width: 0;
+}
+
+.error-content h2 {
+  margin: 2px 0 10px;
+  color: #111827;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.error-content p {
+  max-width: 650px;
+  margin: 0;
+  color: #34465d;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.results-call-btn {
+  min-height: 47px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #008477;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background .2s;
+}
+
+.results-call-btn:hover {
+  background: #006e63;
+}
+
+.try-again-btn {
+  min-height: 47px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d1dce8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #34465d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.try-again-btn:hover {
+  background: #f4f7fa;
+}
+
+/* Help card */
+
+.results-help-card {
+  padding: 22px 20px;
+  border: 1px solid #dfe7ef;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px #102d480d;
+}
+
+.results-help-card > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #009b9b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.results-help-card h2 {
+  margin: 0 0 10px;
+  color: #111111;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.results-help-card p {
+  margin: 0 0 18px;
+  color: #71839c;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.results-help-card a {
+  display: inline-block;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.results-help-card a:hover {
+  color: #008477;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 800px) {
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .results-help-card {
+    width: 100%;
+  }
+
+  .results-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flight-options-heading {
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .results-page {
+    padding: 30px 14px 48px;
+  }
+
+  .results-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 21px;
+  }
+
+  .results-title-row h1 {
+    font-size: 32px;
+  }
+
+  .modify-search-btn {
+    min-height: 42px;
+  }
+
+  .results-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    padding: 15px 13px;
+  }
+
+  .summary-item {
+    min-height: 82px;
+    padding-bottom: 12px;
+  }
+
+  .summary-item strong {
+    font-size: 12px;
+  }
+
+  .flight-error-card {
+    padding: 19px 15px;
+    gap: 11px;
+  }
+
+  .error-icon {
+    width: 31px;
+    height: 31px;
+    flex-basis: 31px;
+  }
+
+  .error-content h2 {
+    font-size: 17px;
+  }
+
+  .error-content p {
+    font-size: 12px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .results-call-btn,
+  .try-again-btn {
+    width: 100%;
+  }
+
+  .results-help-card {
+    padding: 19px;
+  }
+}
