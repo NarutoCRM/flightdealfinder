@@ -5,6 +5,7 @@ import Script from 'next/script';
 import './globals.css';
 import SiteHeader from '../components/SiteHeader';
 import FlightSearch from '../components/FlightSearch';
+import EngagementWidgets from '../components/EngagementWidgets';
 
 export const metadata: Metadata = {
   title: {
