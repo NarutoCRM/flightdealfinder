@@ -16,10 +16,10 @@ export default function SiteHeader(){
   <Link className="brand" href="/" aria-label="FlightDealFinder home"><Image src="/flightdealfinder-logo.png" alt="FlightDealFinder" width={278} height={92} priority className="brand-logo"/></Link>
   <button className="mobile-toggle" aria-label="Toggle navigation" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?'✕':'☰'}</button>
   <nav className={mobile?'main-nav is-open':'main-nav'}>
-   <Link href="/" onClick={close}>Home1</Link><Link href="/about" onClick={close}>About Us</Link><Link href="/contact" onClick={close}>Contact Us</Link>
+   <Link href="/" onClick={close}>Home</Link><Link href="/about" onClick={close}>About Us</Link><Link href="/contact" onClick={close}>Contact Us</Link>
    <div className="nav-dropdown"><button aria-expanded={open==='deals'} onClick={()=>setOpen(open==='deals'?'':'deals')}>Deals <svg className="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>{open==='deals'&&<div className="dropdown-menu deals-menu">{deals.map(([n,u])=><Link key={u} href={u} onClick={close}>{n}</Link>)}</div>}</div>
    <div className="nav-dropdown"><button aria-expanded={open==='destinations'} onClick={()=>setOpen(open==='destinations'?'':'destinations')}>Destinations <svg className="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>{open==='destinations'&&<div className="dropdown-menu destination-menu"><div><b><Link href="/destinations/international" onClick={close}>International</Link></b>{international.map(([n,s])=><Link key={s} href={'/destinations/'+s} onClick={close}>{n}</Link>)}</div><div><b><Link href="/destinations/domestic" onClick={close}>Domestic</Link></b>{domestic.map(([n,s])=><Link key={s} href={'/destinations/'+s} onClick={close}>{n}</Link>)}</div><Link className="all-destinations" href="/destinations" onClick={close}>View all destinations <span>↗</span></Link></div>}</div>
   </nav>
-  <div className="header-contact">{phone?<a className="header-phone" href={`tel:${phone.replace(/[^+\d]/g,'')}`}>{phone}</a>:<span className="header-phone">+1-XXX-XXX-XXXX</span>}</div>
+  <div className="header-contact">{phone?<a className="header-phone" href={`tel:${phone.replace(/[^+\d]/g,'')}`}>{phone}</a>:<span className="header-phone">+18773697074</span>}</div>
  </div></header>
 }
