@@ -8,7 +8,10 @@ const deals = [
 ];
 const international = [['London','london'],['Paris','paris'],['Rome','rome'],['Dubai','dubai'],['Istanbul','istanbul'],['Tokyo','tokyo']];
 const domestic = [['New York City','new-york-city'],['Los Angeles','los-angeles'],['Las Vegas','las-vegas'],['San Francisco','san-francisco'],['Miami','miami'],['Orlando','orlando']];
-const phone = process.env.NEXT_PUBLIC_BUSINESS_PHONE || '';
+
+// Fallback number yahan set karein
+const phone = process.env.NEXT_PUBLIC_BUSINESS_PHONE || '+18773697074';
+
 export default function SiteHeader(){
  const [mobile,setMobile]=useState(false); const [open,setOpen]=useState('');
  const close=()=>{setOpen('');setMobile(false)};
@@ -20,6 +23,10 @@ export default function SiteHeader(){
    <div className="nav-dropdown"><button aria-expanded={open==='deals'} onClick={()=>setOpen(open==='deals'?'':'deals')}>Deals <svg className="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>{open==='deals'&&<div className="dropdown-menu deals-menu">{deals.map(([n,u])=><Link key={u} href={u} onClick={close}>{n}</Link>)}</div>}</div>
    <div className="nav-dropdown"><button aria-expanded={open==='destinations'} onClick={()=>setOpen(open==='destinations'?'':'destinations')}>Destinations <svg className="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>{open==='destinations'&&<div className="dropdown-menu destination-menu"><div><b><Link href="/destinations/international" onClick={close}>International</Link></b>{international.map(([n,s])=><Link key={s} href={'/destinations/'+s} onClick={close}>{n}</Link>)}</div><div><b><Link href="/destinations/domestic" onClick={close}>Domestic</Link></b>{domestic.map(([n,s])=><Link key={s} href={'/destinations/'+s} onClick={close}>{n}</Link>)}</div><Link className="all-destinations" href="/destinations" onClick={close}>View all destinations <span>↗</span></Link></div>}</div>
   </nav>
-  <div className="header-contact">{phone?<a className="header-phone" href={`tel:${phone.replace(/[^+\d]/g,'')}`}>{phone}</a>:<span className="header-phone">+18773697074</span>}</div>
+  <div className="header-contact">
+    <a className="header-phone" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>
+      {phone}
+    </a>
+  </div>
  </div></header>
 }
