@@ -140,6 +140,8 @@ export default function RootLayout({
               reserved.
             </span>
           </div>
+
+          <EngagementWidgets />
         </footer>
       </body>
     </html>
