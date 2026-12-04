@@ -1,7 +1,9 @@
+
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import Script from 'next/script';
+
 import './globals.css';
 import SiteHeader from '../components/SiteHeader';
 import FlightSearch from '../components/FlightSearch';
@@ -36,28 +38,78 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Script id="gtm-datalayer-init" strategy="afterInteractive">
+        {/* Google Tag Manager dataLayer */}
+        <Script id="gtm-datalayer-init" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
           `}
         </Script>
 
+        {/* Google Tag Manager */}
         <Script
           id="gtm-script"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-PFGF97RF"
           strategy="afterInteractive"
         />
 
+        {/* Google Ads global tag */}
+        <Script
+          id="google-ads-script"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18607267082"
+          strategy="afterInteractive"
+        />
+
+        {/* Google Ads configuration */}
+        <Script id="google-ads-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+
+            function gtag() {
+              window.dataLayer.push(arguments);
+            }
+
+            window.gtag = gtag;
+
+            gtag('js', new Date());
+
+            gtag('config', 'AW-18607267082');
+
+            gtag('config', 'AW-18607267082', {
+              'phone_conversion_number': '+18773697074'
+            });
+
+            window.gtag_report_conversion = function(url) {
+              var callback = function() {
+                if (typeof url !== 'undefined') {
+                  window.location = url;
+                }
+              };
+
+              gtag('event', 'conversion', {
+                'send_to': 'AW-18607267082/knKVCNz2oMUdEIq60ahF',
+                'value': 1.0,
+                'currency': 'USD',
+                'event_callback': callback
+              });
+
+              return false;
+            };
+          `}
+        </Script>
+
+        {/* Website Header */}
         <SiteHeader />
+
+        {/* Flight Search */}
         <FlightSearch />
 
+        {/* Page Content */}
         <main>{children}</main>
 
+        {/* Website Footer */}
         <footer className="site-footer">
           <div className="footer-grid">
-
+            {/* Company Information */}
             <div className="footer-about">
               <Link className="footer-brand" href="/">
                 <Image
@@ -108,13 +160,16 @@ export default function RootLayout({
                 <div className="footer-call">
                   <span>TRAVEL ASSISTANCE</span>
 
-                  <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>
+                  <a
+                    href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                  >
                     {phone}
                   </a>
                 </div>
               )}
             </div>
 
+            {/* Flight Deals */}
             <div className="footer-col">
               <b>Explore flight deals</b>
 
@@ -143,6 +198,7 @@ export default function RootLayout({
               </Link>
             </div>
 
+            {/* International Destinations */}
             <div className="footer-col">
               <b>International destinations</b>
 
@@ -160,6 +216,7 @@ export default function RootLayout({
               ))}
             </div>
 
+            {/* United States Destinations */}
             <div className="footer-col">
               <b>Discover the United States</b>
 
@@ -178,6 +235,7 @@ export default function RootLayout({
             </div>
           </div>
 
+          {/* Footer Bottom */}
           <div className="footer-bottom">
             <div className="policy-links">
               <Link href="/privacy-policy">
@@ -211,6 +269,7 @@ export default function RootLayout({
             </span>
           </div>
 
+          {/* Engagement Widgets */}
           <EngagementWidgets />
         </footer>
       </body>
